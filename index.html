@@ -8,318 +8,1139 @@
 
     <title>Flux | Privacy Policy</title>
 
-    <meta name="description" content="Official Privacy Policy for Flux, a multipurpose Discord bot. Learn how Flux handles information, data storage, security and privacy requests.">
+    <meta name="description" content="Official Flux Privacy Policy. Learn how Flux collects, processes, stores and protects information when you use our Discord bot.">
+
+    <meta name="robots" content="index, follow">
 
     <style>
+        :root {
+            --bg: #0b0b10;
+            --surface: #13131b;
+            --surface-2: #191923;
+            --border: #292938;
+
+            --primary: #a78bfa;
+            --primary-light: #c4b5fd;
+            --primary-dark: #7c3aed;
+
+            --text: #f4f3fa;
+            --muted: #aaa9bb;
+            --soft: #77768a;
+
+            --radius: 16px;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #101014;
-            color: #e8e8ed;
+            font-family: Inter, Arial, sans-serif;
+            background:
+                radial-gradient(
+                    ellipse at 50% 0%,
+                    rgba(124, 58, 237, 0.13),
+                    transparent 48%
+                ),
+                var(--bg);
+
+            color: var(--text);
             line-height: 1.8;
-            padding: 30px 16px;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: auto;
-            background: #19191f;
-            padding: 35px;
-            border: 1px solid #303039;
-            border-radius: 14px;
-        }
-
-        header {
-            border-bottom: 1px solid #383841;
-            padding-bottom: 22px;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-size: 32px;
-            color: #ffffff;
-        }
-
-        .subtitle {
-            color: #aaaab5;
-            margin-top: 8px;
-        }
-
-        h2 {
-            color: #ffffff;
-            font-size: 19px;
-            margin: 27px 0 10px;
-        }
-
-        p, li {
-            color: #c5c5ce;
-            font-size: 14px;
-        }
-
-        ul {
-            padding-left: 22px;
-        }
-
-        li {
-            margin-bottom: 5px;
+            min-height: 100vh;
+            padding: 55px 18px;
         }
 
         a {
-            color: #c3a5ff;
+            color: var(--primary-light);
             text-decoration: none;
         }
 
         a:hover {
-            text-decoration: underline;
+            color: #ffffff;
         }
 
-        .contact {
-            background: #22222b;
-            border: 1px solid #383841;
-            border-radius: 10px;
-            padding: 18px;
-            margin-top: 12px;
+        .container {
+            max-width: 1050px;
+            margin: auto;
         }
 
-        .contact p {
+        /* HEADER */
+
+        .hero {
+            text-align: center;
+            padding: 55px 25px 45px;
+            margin-bottom: 28px;
+            background: linear-gradient(
+                145deg,
+                rgba(167, 139, 250, 0.12),
+                rgba(19, 19, 27, 0.85) 65%
+            );
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: var(--primary-dark);
+            filter: blur(130px);
+            opacity: 0.18;
+            top: -130px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--primary-light);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .brand-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #c4b5fd,
+                #a78bfa
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 620px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .meta-item {
+            padding: 7px 13px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.035);
+            border-radius: 30px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* MAIN LAYOUT */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 245px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        /* TABLE OF CONTENTS */
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 21px 15px;
+        }
+
+        .sidebar h3 {
+            font-size: 12px;
+            color: var(--soft);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0 10px;
+            margin-bottom: 14px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: var(--muted);
+            border-radius: 8px;
+            transition: 0.2s;
+            line-height: 1.5;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(167, 139, 250, 0.10);
+            transform: translateX(3px);
+        }
+
+        /* POLICY CONTENT */
+
+        .content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 38px;
+            min-width: 0;
+        }
+
+        .intro {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .notice {
+            background: rgba(167, 139, 250, 0.075);
+            border: 1px solid rgba(167, 139, 250, 0.22);
+            border-left: 3px solid var(--primary);
+            padding: 17px 19px;
+            border-radius: 9px;
+            margin: 24px 0;
+        }
+
+        .notice strong {
+            color: var(--primary-light);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .notice p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .policy-section {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            scroll-margin-top: 25px;
+        }
+
+        .policy-section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-bottom: 13px;
+            color: #f5f3ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .number {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(167, 139, 250, 0.10);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 7px;
+            padding: 3px 8px;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 13.5px;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-left: 21px;
+            margin: 13px 0;
+        }
+
+        li {
+            color: var(--muted);
+            font-size: 13px;
+            padding: 3px 0;
+        }
+
+        li::marker {
+            color: var(--primary);
+        }
+
+        strong {
+            color: #e8e4f8;
+        }
+
+        /* CONTACT */
+
+        .contact-card {
+            background: linear-gradient(
+                135deg,
+                rgba(124, 58, 237, 0.13),
+                rgba(167, 139, 250, 0.04)
+            );
+
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            border-radius: 13px;
+            padding: 23px;
+            margin-top: 18px;
+        }
+
+        .contact-card p {
+            margin-bottom: 12px;
+        }
+
+        .contact-link {
+            display: block;
+            margin-top: 10px;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            overflow-wrap: anywhere;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--primary);
+            background: rgba(167, 139, 250, 0.08);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding: 27px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+        }
+
+        footer p {
+            font-size: 12px;
+            margin: 5px 0;
+        }
+
+        .footer-brand {
+            color: var(--primary-light);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
             margin-bottom: 8px;
         }
 
-        footer {
-            margin-top: 35px;
-            padding-top: 20px;
-            border-top: 1px solid #383841;
-            color: #888894;
-            font-size: 13px;
-            text-align: center;
+        /* BACK TO TOP */
+
+        .top-button {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--primary-dark);
+            color: white;
+            border-radius: 12px;
+            font-size: 20px;
+            box-shadow: 0 5px 25px rgba(124, 58, 237, 0.3);
+            transition: 0.2s;
         }
 
-        @media (max-width: 600px) {
+        .top-button:hover {
+            transform: translateY(-4px);
+            color: white;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
             body {
-                padding: 15px 10px;
+                padding: 22px 12px;
             }
 
-            .container {
-                padding: 23px 18px;
+            .layout {
+                grid-template-columns: 1fr;
             }
 
-            h1 {
-                font-size: 26px;
+            .sidebar {
+                position: relative;
+                top: auto;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 3px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .hero {
+                padding: 40px 18px;
+            }
+
+            .sidebar nav {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 23px 17px;
+            }
+
+            h2 {
+                font-size: 17px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition: none !important;
             }
         }
     </style>
 </head>
 
-<body>
+<body id="top">
 
 <div class="container">
 
-    <header>
-        <h1>Flux Privacy Policy</h1>
+    <!-- HEADER -->
 
-        <p class="subtitle">
-            Your privacy matters to us.
+    <header class="hero">
+
+        <div class="brand">
+            <span class="brand-dot"></span>
+            FLUX
+        </div>
+
+        <h1>
+            Privacy <span class="gradient-text">Policy</span>
+        </h1>
+
+        <p class="hero-description">
+            Transparency matters. Learn how Flux handles,
+            processes, stores and protects information
+            when you interact with our Discord bot.
         </p>
 
-        <p class="subtitle">
-            Last Updated: December 7, 2026
-        </p>
+        <div class="hero-meta">
+            <span class="meta-item">Official Policy</span>
+            <span class="meta-item">Last Updated: December 7, 2026</span>
+            <span class="meta-item">Flux Discord Bot</span>
+        </div>
+
     </header>
 
-    <p>
-        This Privacy Policy explains how Flux, a multipurpose
-        Discord bot, handles information when users interact
-        with the bot or when Flux is added to a Discord server.
-    </p>
+    <div class="layout">
 
-    <h2>1. Information We Handle</h2>
+        <!-- NAVIGATION -->
 
-    <p>
-        Depending on the features enabled and used, Flux may
-        process or store the following information:
-    </p>
+        <aside class="sidebar">
 
-    <ul>
-        <li>Discord user IDs and server IDs.</li>
-        <li>Channel IDs and role IDs.</li>
-        <li>Server configuration and moderation settings.</li>
-        <li>Warning, leveling, XP and AFK-related information.</li>
-        <li>Music preferences and player-related settings.</li>
-        <li>Information required for premium features.</li>
-        <li>
-            Message content when needed to process commands,
-            moderation, automod or other enabled features.
-        </li>
-    </ul>
+            <h3>On this page</h3>
 
-    <h2>2. How We Use Information</h2>
+            <nav>
+                <a href="#introduction">Introduction</a>
+                <a href="#information">Information We Handle</a>
+                <a href="#usage">How We Use Information</a>
+                <a href="#messages">Message Content</a>
+                <a href="#permissions">Discord Permissions</a>
+                <a href="#storage">Data Storage</a>
+                <a href="#thirdparty">Third-Party Services</a>
+                <a href="#sharing">Data Sharing</a>
+                <a href="#retention">Data Retention</a>
+                <a href="#deletion">Data Deletion</a>
+                <a href="#rights">Your Privacy Rights</a>
+                <a href="#admins">Server Administrators</a>
+                <a href="#security">Data Security</a>
+                <a href="#transfers">International Transfers</a>
+                <a href="#children">Children's Privacy</a>
+                <a href="#cookies">Cookies & Tracking</a>
+                <a href="#changes">Policy Changes</a>
+                <a href="#contact">Contact</a>
+            </nav>
 
-    <p>
-        Information is processed to provide and maintain
-        Flux's functionality, including:
-    </p>
+        </aside>
 
-    <ul>
-        <li>Server administration and moderation.</li>
-        <li>Anti-Nuke and server security features.</li>
-        <li>Welcome messages and automatic roles.</li>
-        <li>Leveling, XP and leaderboard systems.</li>
-        <li>Music playback and recommendations.</li>
-        <li>Tickets, giveaways and community utilities.</li>
-        <li>Logging, troubleshooting and bot maintenance.</li>
-    </ul>
+        <!-- POLICY -->
 
-    <h2>3. Message Content</h2>
+        <main class="content">
 
-    <p>
-        Flux may process message content to execute prefix
-        commands and provide features such as automoderation,
-        message-based XP and automated responses.
-        Message content may also be processed when required
-        by other enabled features.
-    </p>
+            <section id="introduction">
 
-    <p>
-        Message content is not automatically treated as
-        permanently stored data. Its handling depends on
-        the particular feature being used.
-    </p>
+                <p class="intro">
+                    This Privacy Policy describes the information
+                    practices associated with Flux, a multipurpose
+                    Discord bot, including how information is
+                    collected, processed, stored, disclosed and
+                    managed when users or server administrators
+                    interact with its features.
+                </p>
 
-    <h2>4. Data Storage</h2>
+                <div class="notice">
+                    <strong>Your Privacy Matters</strong>
+                    <p>
+                        Flux aims to process only the information
+                        reasonably necessary to operate its
+                        functionality and maintain its services.
+                    </p>
+                </div>
 
-    <p>
-        Flux uses local database systems, including SQLite
-        and related storage mechanisms, for supported
-        configuration and feature data.
-    </p>
+                <p>
+                    By using Flux or adding it to a Discord server,
+                    you acknowledge that information may be handled
+                    as described in this policy. If you do not agree
+                    with these practices, you should discontinue
+                    using the relevant features.
+                </p>
 
-    <p>
-        Stored information may include server settings,
-        user preferences, moderation configurations and
-        feature-related records.
-    </p>
+                <p>
+                    This policy should be read alongside Discord's
+                    own terms and privacy documentation.
+                </p>
 
-    <h2>5. Third-Party Services</h2>
+            </section>
 
-    <p>
-        Certain Flux features may rely on third-party
-        services, depending on the configuration:
-    </p>
+            <section class="policy-section" id="information">
 
-    <ul>
-        <li>
-            Discord API – Bot communication and server functionality.
-        </li>
-        <li>
-            Google Gemini – AI-powered music recommendations.
-        </li>
-        <li>
-            Lavalink – Music playback infrastructure.
-        </li>
-        <li>
-            Spotify – Music-related integration where enabled.
-        </li>
-    </ul>
+                <h2><span class="number">01</span> Information We Handle</h2>
 
-    <p>
-        These services may process information necessary
-        for their respective functionality and are subject
-        to their own privacy policies.
-    </p>
+                <p>
+                    Depending on the features enabled, Flux may
+                    process or store the following categories
+                    of information:
+                </p>
 
-    <h2>6. Data Retention</h2>
+                <ul>
+                    <li><strong>Discord identifiers:</strong>
+                        User IDs, server IDs, channel IDs and role IDs.</li>
 
-    <p>
-        Information is retained for as long as necessary
-        to provide the relevant bot features, maintain
-        configurations and meet legitimate operational
-        requirements. Retention periods may vary by feature.
-    </p>
+                    <li><strong>Server configurations:</strong>
+                        Prefixes, settings, moderation configurations
+                        and feature preferences.</li>
 
-    <h2>7. Data Deletion Requests</h2>
+                    <li><strong>Moderation records:</strong>
+                        Warnings, moderation actions, case records
+                        and related information.</li>
 
-    <p>
-        Users and authorized server administrators may
-        request deletion of eligible information associated
-        with their use of Flux.
-    </p>
+                    <li><strong>Activity information:</strong>
+                        Leveling, XP, leaderboard and AFK-related data.</li>
 
-    <p>
-        Requests can be submitted through our official
-        support contact. Some information may need to be
-        retained where legally or operationally necessary.
-    </p>
+                    <li><strong>Music information:</strong>
+                        Search queries, player preferences and
+                        playback-related settings.</li>
 
-    <h2>8. Data Security</h2>
+                    <li><strong>Feature information:</strong>
+                        Ticket records, giveaway settings, automation
+                        configurations and other feature-specific data.</li>
 
-    <p>
-        We take reasonable measures to protect stored
-        information and bot infrastructure against
-        unauthorized access, misuse or disclosure.
-        However, no electronic storage or transmission
-        method can be guaranteed to be completely secure.
-    </p>
+                    <li><strong>Message information:</strong>
+                        Content or metadata processed when required
+                        for commands, moderation or enabled features.</li>
 
-    <h2>9. Children's Privacy</h2>
+                    <li><strong>Technical information:</strong>
+                        Error details, diagnostic information and
+                        operational logs where generated.</li>
+                </ul>
 
-    <p>
-        Flux is intended for use in accordance with
-        Discord's minimum age requirements and applicable
-        laws. We do not knowingly collect personal
-        information directly from children in violation
-        of applicable laws.
-    </p>
+                <p>
+                    The exact information handled depends on the
+                    features used and the permissions granted to Flux.
+                </p>
 
-    <h2>10. Changes to This Policy</h2>
+            </section>
 
-    <p>
-        This Privacy Policy may be updated when Flux
-        features, data practices or applicable requirements
-        change. Updated versions will be published on
-        this page.
-    </p>
+            <section class="policy-section" id="usage">
 
-    <h2>11. Contact</h2>
+                <h2><span class="number">02</span> How We Use Information</h2>
 
-    <p>
-        For privacy questions, data deletion requests,
-        or other concerns regarding Flux, contact the
-        development team through:
-    </p>
+                <p>Information may be processed to:</p>
 
-    <div class="contact">
+                <ul>
+                    <li>Provide and maintain bot functionality.</li>
+                    <li>Execute commands and server configurations.</li>
+                    <li>Provide moderation and Anti-Nuke features.</li>
+                    <li>Manage warnings and moderation records.</li>
+                    <li>Operate welcome messages and automatic roles.</li>
+                    <li>Maintain leveling, XP and leaderboard systems.</li>
+                    <li>Provide music playback and recommendations.</li>
+                    <li>Manage tickets, giveaways and utilities.</li>
+                    <li>Detect errors, investigate technical issues
+                        and improve reliability.</li>
+                    <li>Respond to legitimate privacy and support requests.</li>
+                    <li>Protect Flux and its infrastructure against abuse.</li>
+                </ul>
 
-        <p>
-            <strong>Email:</strong>
-            <a href="mailto:ksjamwal17@gmail.com">
-                ksjamwal17@gmail.com
-            </a>
-        </p>
+            </section>
 
-        <p>
-            <strong>Discord Support:</strong>
-            <a href="https://discord.gg/QafGVCk67a"
-               target="_blank"
-               rel="noopener noreferrer">
-                Join Flux Support Server
-            </a>
-        </p>
+            <section class="policy-section" id="messages">
+
+                <h2><span class="number">03</span> Message Content</h2>
+
+                <p>
+                    Flux may process message content when necessary
+                    to execute prefix commands and provide enabled
+                    functionality.
+                </p>
+
+                <p>This may include:</p>
+
+                <ul>
+                    <li>Prefix command detection and execution.</li>
+                    <li>Automoderation and filtering.</li>
+                    <li>Message-based XP and leveling.</li>
+                    <li>Automated responses and configured triggers.</li>
+                    <li>Moderation logs when a relevant action occurs.</li>
+                </ul>
+
+                <p>
+                    Message content is not necessarily stored
+                    permanently. Storage depends on the specific
+                    feature and its implementation.
+                </p>
+
+                <p>
+                    Users should avoid sharing passwords, payment
+                    information or other sensitive personal
+                    information through bot commands or support
+                    interactions unless strictly necessary.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="permissions">
+
+                <h2><span class="number">04</span> Discord Permissions</h2>
+
+                <p>
+                    Flux may request Discord permissions and
+                    gateway intents required to operate its
+                    functionality.
+                </p>
+
+                <p>Depending on enabled features, these may include:</p>
+
+                <ul>
+                    <li>Viewing server and channel information.</li>
+                    <li>Sending messages and embedding links.</li>
+                    <li>Managing roles and channels.</li>
+                    <li>Viewing message history.</li>
+                    <li>Reading message content where required.</li>
+                    <li>Managing messages for moderation.</li>
+                    <li>Accessing voice channels for music functionality.</li>
+                </ul>
+
+                <p>
+                    Permissions are used to provide the corresponding
+                    features. Server administrators should review
+                    the permissions granted during installation
+                    and configuration.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="storage">
+
+                <h2><span class="number">05</span> Data Storage</h2>
+
+                <p>
+                    Flux uses local database systems, including
+                    SQLite and associated storage mechanisms,
+                    for supported configuration and feature data.
+                </p>
+
+                <p>Depending on implementation, stored records may include:</p>
+
+                <ul>
+                    <li>Server configurations and preferences.</li>
+                    <li>User-related feature records.</li>
+                    <li>Moderation and warning information.</li>
+                    <li>Leveling and activity records.</li>
+                    <li>Feature-specific configurations.</li>
+                </ul>
+
+                <p>
+                    Database files and operational records are
+                    maintained within the infrastructure used
+                    to operate Flux. Access should be restricted
+                    to authorized personnel.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="thirdparty">
+
+                <h2><span class="number">06</span> Third-Party Services</h2>
+
+                <p>
+                    Certain features of Flux may rely on external
+                    services and platforms. These services may
+                    process information necessary for their
+                    respective functionality.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Discord API:</strong>
+                        Communication, authentication and server
+                        functionality.
+                    </li>
+
+                    <li>
+                        <strong>Google Gemini:</strong>
+                        AI-powered music recommendations where enabled.
+                    </li>
+
+                    <li>
+                        <strong>Lavalink:</strong>
+                        Music playback and audio processing infrastructure.
+                    </li>
+
+                    <li>
+                        <strong>Spotify:</strong>
+                        Music-related integrations and metadata
+                        where enabled.
+                    </li>
+                </ul>
+
+                <p>
+                    Third-party providers operate under their
+                    respective terms, privacy policies and
+                    security practices. Flux does not control
+                    their independent data handling.
+                </p>
+
+                <p>
+                    Users should review the privacy documentation
+                    of relevant providers.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="sharing">
+
+                <h2><span class="number">07</span> Data Sharing & Disclosure</h2>
+
+                <p>
+                    Flux does not require disclosure of user
+                    information to unrelated parties for ordinary
+                    bot functionality.
+                </p>
+
+                <p>
+                    Information may be shared or disclosed when
+                    reasonably necessary in the following circumstances:
+                </p>
+
+                <ul>
+                    <li>When required by an enabled third-party integration.</li>
+                    <li>When authorized server administrators access
+                        relevant server feature records.</li>
+                    <li>When necessary to investigate abuse,
+                        security incidents or technical failures.</li>
+                    <li>When required by applicable law or a valid
+                        legal request.</li>
+                    <li>When necessary to protect the rights,
+                        safety or infrastructure of Flux and its users.</li>
+                </ul>
+
+                <p>
+                    We do not claim control over information that
+                    Discord or other third-party services process
+                    independently.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="retention">
+
+                <h2><span class="number">08</span> Data Retention</h2>
+
+                <p>
+                    Information is retained only for as long as
+                    reasonably necessary to provide relevant
+                    features, maintain configurations, resolve
+                    operational issues or meet applicable
+                    legal requirements.
+                </p>
+
+                <p>
+                    Retention periods may vary depending on the
+                    information category and feature.
+                </p>
+
+                <p>
+                    Certain records may remain stored until
+                    a deletion request is processed, the
+                    relevant feature is removed or the data
+                    is no longer required.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="deletion">
+
+                <h2><span class="number">09</span> Data Deletion Requests</h2>
+
+                <p>
+                    Users and authorized server administrators
+                    may request deletion of eligible information
+                    associated with their use of Flux.
+                </p>
+
+                <p>To submit a request:</p>
+
+                <ul>
+                    <li>Contact the development team using the
+                        official support channels.</li>
+                    <li>Identify the relevant Discord account
+                        or server.</li>
+                    <li>Explain which information you want deleted.</li>
+                    <li>Provide reasonable information necessary
+                        to verify the request.</li>
+                </ul>
+
+                <p>
+                    Requests will be reviewed and handled within
+                    a reasonable period, subject to verification,
+                    technical limitations and applicable law.
+                </p>
+
+                <p>
+                    Certain information may need to be retained
+                    for legitimate operational, security or
+                    legal purposes.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="rights">
+
+                <h2><span class="number">10</span> Your Privacy Rights</h2>
+
+                <p>
+                    Depending on your location and applicable
+                    privacy laws, you may have rights relating
+                    to your personal information.
+                </p>
+
+                <ul>
+                    <li><strong>Access:</strong> Request information
+                        about eligible data associated with you.</li>
+
+                    <li><strong>Correction:</strong> Request correction
+                        of inaccurate information.</li>
+
+                    <li><strong>Deletion:</strong> Request deletion
+                        of eligible stored information.</li>
+
+                    <li><strong>Withdrawal:</strong> Stop using
+                        optional features or integrations where
+                        applicable.</li>
+
+                    <li><strong>Objection:</strong> Object to certain
+                        processing where applicable law provides
+                        this right.</li>
+
+                    <li><strong>Complaint:</strong> Raise concerns
+                        with an appropriate data protection
+                        authority where available.</li>
+                </ul>
+
+                <p>
+                    The availability and scope of these rights
+                    depend on applicable law and the nature
+                    of the information involved.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="admins">
+
+                <h2><span class="number">11</span> Server Administrators</h2>
+
+                <p>
+                    Server owners and authorized administrators
+                    are responsible for configuring Flux
+                    appropriately within their communities.
+                </p>
+
+                <p>Administrators should:</p>
+
+                <ul>
+                    <li>Grant only the permissions necessary
+                        for intended functionality.</li>
+                    <li>Use moderation and logging features
+                        responsibly.</li>
+                    <li>Inform members about relevant server
+                        monitoring and moderation practices.</li>
+                    <li>Handle information accessed through
+                        administrator tools responsibly.</li>
+                    <li>Submit deletion requests for eligible
+                        server-related records when necessary.</li>
+                </ul>
+
+                <p>
+                    Flux is a tool for server administration.
+                    Its availability does not remove the
+                    administrator's responsibilities under
+                    applicable laws and Discord policies.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="security">
+
+                <h2><span class="number">12</span> Data Security</h2>
+
+                <p>
+                    Reasonable technical and organizational
+                    measures are used to help protect information
+                    against unauthorized access, misuse,
+                    alteration or disclosure.
+                </p>
+
+                <p>Security practices may include:</p>
+
+                <ul>
+                    <li>Restricting access to bot infrastructure.</li>
+                    <li>Protecting configuration and environment files.</li>
+                    <li>Maintaining database access controls.</li>
+                    <li>Monitoring operational errors and issues.</li>
+                    <li>Applying relevant software updates.</li>
+                </ul>
+
+                <p>
+                    No electronic storage system, internet
+                    transmission or software infrastructure
+                    can be guaranteed to be completely secure.
+                </p>
+
+                <p>
+                    Therefore, absolute security cannot be
+                    guaranteed.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="transfers">
+
+                <h2><span class="number">13</span> International Data Transfers</h2>
+
+                <p>
+                    Flux infrastructure and third-party
+                    integrations may operate in different
+                    countries or regions.
+                </p>
+
+                <p>
+                    As a result, information may be processed
+                    outside the country in which a user
+                    resides, depending on the infrastructure
+                    and services involved.
+                </p>
+
+                <p>
+                    Where applicable, reasonable measures
+                    should be taken to ensure that information
+                    transfers comply with relevant legal
+                    requirements.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="children">
+
+                <h2><span class="number">14</span> Children's Privacy</h2>
+
+                <p>
+                    Flux is intended for use in accordance
+                    with Discord's minimum age requirements
+                    and applicable local laws.
+                </p>
+
+                <p>
+                    We do not knowingly seek to collect
+                    personal information directly from
+                    children where doing so would violate
+                    applicable laws.
+                </p>
+
+                <p>
+                    If you believe information has been
+                    collected inappropriately, contact
+                    the development team so the matter
+                    can be reviewed.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="cookies">
+
+                <h2><span class="number">15</span> Cookies & Tracking</h2>
+
+                <p>
+                    This policy page is intended to provide
+                    information about Flux's privacy practices.
+                </p>
+
+                <p>
+                    The bot itself does not use browser cookies
+                    in the same way a conventional website does.
+                    If additional websites, dashboards or
+                    services associated with Flux use cookies,
+                    analytics or similar tracking technologies,
+                    their relevant privacy notices should
+                    explain those practices.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="changes">
+
+                <h2><span class="number">16</span> Changes to This Policy</h2>
+
+                <p>
+                    This Privacy Policy may be updated from
+                    time to time to reflect:
+                </p>
+
+                <ul>
+                    <li>New or modified bot features.</li>
+                    <li>Changes in information handling practices.</li>
+                    <li>New integrations or infrastructure.</li>
+                    <li>Changes in applicable legal requirements.</li>
+                    <li>Security and operational improvements.</li>
+                </ul>
+
+                <p>
+                    Updated versions will be published on
+                    this page with a revised update date.
+                </p>
+
+                <p>
+                    Users are encouraged to review this page
+                    periodically.
+                </p>
+
+            </section>
+
+            <section class="policy-section" id="contact">
+
+                <h2><span class="number">17</span> Contact & Support</h2>
+
+                <p>
+                    For privacy questions, data access requests,
+                    deletion requests or concerns regarding
+                    Flux, contact the development team
+                    through the official channels below.
+                </p>
+
+                <div class="contact-card">
+
+                    <p>
+                        <strong>Privacy & Support Contact</strong>
+                    </p>
+
+                    <a class="contact-link"
+                       href="mailto:ksjamwal17@gmail.com">
+                        Email: ksjamwal17@gmail.com
+                    </a>
+
+                    <a class="contact-link"
+                       href="https://discord.gg/QafGVCk67a"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Discord: Join Flux Support Server
+                    </a>
+
+                </div>
+
+            </section>
+
+            <div class="notice">
+                <strong>Policy Acknowledgement</strong>
+                <p>
+                    This document explains the intended
+                    privacy practices associated with Flux.
+                    Actual data handling depends on the
+                    features and integrations implemented
+                    in the deployed version of the bot.
+                </p>
+            </div>
+
+        </main>
 
     </div>
 
+    <!-- FOOTER -->
+
     <footer>
-        © 2026 Flux. All rights reserved.
-        <br>
-        This policy applies to the Flux Discord bot.
+
+        <div class="footer-brand">FLUX</div>
+
+        <p>
+            Your Server. Your Community. Your Privacy.
+        </p>
+
+        <p>
+            © 2026 Flux. All rights reserved.
+        </p>
+
+        <p>
+            This policy applies to the Flux Discord bot.
+        </p>
+
     </footer>
 
 </div>
 
+<a href="#top" class="top-button" aria-label="Back to top">
+    ↑
+</a>
+
 </body>
 </html>
-
